@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بريد حب لآية</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Italianno&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:#e9e3d4;color:#7a1f2b;font-family:"Aref Ruqaa",serif;text-align:center;overflow-x:hidden}
+#bg{position:fixed;inset:0;overflow:hidden;direction:ltr;font:2.6rem/1.7 Italianno,cursive;color:#a4303f;opacity:.75;white-space:nowrap;pointer-events:none}
+#bg div:nth-child(even){margin-left:-4rem}
+section{position:relative;z-index:1;pointer-events:none;min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.5rem;animation:in 1s}
+[hidden]{display:none!important}
+@keyframes in{from{opacity:0;transform:translateY(20px)}}
+svg{width:min(78vw,320px);height:auto}
+.card{background:#ece6d8f2;padding:.8rem 1.2rem;border-radius:8px;box-shadow:0 4px 18px #0002}
+h1{font-size:clamp(1.5rem,7vw,2.1rem)}
+input,button{font:1.2rem "Aref Ruqaa",serif;border-radius:99px;padding:.6rem 1.4rem;border:2px solid #7a1f2b}
+input{background:#fffaf0;color:#7a1f2b;text-align:center;width:min(70vw,260px)}
+button{background:#7a1f2b;color:#fff;cursor:pointer}
+#env{background:none;border:0;padding:0;animation:beat 1.6s infinite}
+@keyframes beat{50%{transform:scale(1.05)}}
+#paper{background:#fffaf0;padding:2rem 1.4rem;border:2px solid #800020;outline:1px dashed #800020;outline-offset:-9px;border-radius:12px;font-size:1.35rem;line-height:2.4;animation:in 1.4s}
+#vid{width:min(100%,34rem);max-height:55vh;object-fit:cover;border-radius:14px;border:4px solid #800020;box-shadow:0 8px 24px #80002055;background:#800020}
+.frame{max-width:34rem;padding:10px;border:6px double #800020;border-radius:22px;background:#f3e7da;box-shadow:0 10px 34px #80002066;color:#800020}
+.frame span{display:block;font-size:1.8rem;line-height:1.4}
+.drop{position:fixed;top:-140px;z-index:0;pointer-events:none;color:#800020;font:2rem Italianno,cursive;white-space:nowrap;direction:ltr;animation:fall linear infinite}
+.drop svg{width:1.6em;height:3.5em;display:block;filter:drop-shadow(0 3px 3px #0004)}
+@keyframes fall{to{transform:translateY(calc(100vh + 120px)) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){.drop{display:none}}
+section>*{pointer-events:auto}
+#s2,#s3{padding:3.5rem 2.8rem}
+#count{position:relative;z-index:1;display:inline-block;margin-top:3.5rem;direction:rtl}
+body.night{background:radial-gradient(circle at 50% 30%,#64181f,#2a060b 75%)}
+.night #bg{display:none}
+#env svg{width:min(84vw,400px);filter:drop-shadow(0 14px 18px #0008)}
+#deck{position:relative;width:min(100%,340px);aspect-ratio:1;border-radius:22px;background:linear-gradient(160deg,#641f2b,#35111a);border:1px solid #a8606a;box-shadow:0 12px 30px #0006;color:#ecd59a}
+#disc{position:absolute;top:8%;left:8%;width:62%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#0000 0 40deg,#ffffff1c 65deg,#0000 100deg 220deg,#ffffff1c 245deg,#0000 280deg),repeating-radial-gradient(#1a0b0e 0 3px,#2b1418 4px);box-shadow:0 6px 16px #0008;animation:spin 4s linear infinite paused}
+#disc::after{content:"";position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,#1a0b0e 0 9%,#e6cc8e 10%)}
+#disc b{position:absolute;z-index:1;top:37%;left:0;right:0;color:#3a1a14;font-size:1rem}
+.on #disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+#arm{position:absolute;top:13%;right:13%;width:8px;height:52%;background:#e6cc8e;border-radius:6px;transform-origin:50% 0;transition:transform .8s}
+#arm::before{content:"";position:absolute;top:-18px;left:-18px;width:44px;height:44px;border-radius:50%;background:#e6cc8e}
+#arm::after{content:"";position:absolute;bottom:-14px;left:-7px;width:22px;height:30px;border-radius:5px;background:#e6cc8e}
+.on #arm{transform:rotate(14deg)}
+#play{position:absolute;left:7%;bottom:7%;width:58px;height:58px;padding:0;background:#e6cc8e;color:#35111a;border:0}
+#deck p{position:absolute;right:8%;bottom:10%;font-size:1.3rem}
+#mute{position:fixed;top:12px;left:12px;z-index:2;padding:.3rem .8rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="p1" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#b3203f"/><stop offset="1" stop-color="#5c0018"/></radialGradient><radialGradient id="p2" cx=".5" cy=".7" r=".8"><stop offset="0" stop-color="#4f0014"/><stop offset="1" stop-color="#94092c"/></radialGradient><linearGradient id="lf" x2="1" y2="1"><stop offset="0" stop-color="#5a9a45"/><stop offset="1" stop-color="#1f4d25"/></linearGradient></defs></svg>
+<p id="count" class="card"></p>
+<audio id="song" src="love.mp3" loop preload="auto"></audio>
+<button id="mute" hidden aria-label="الصوت">🔊</button>
+
+<section id="s1">
+<svg viewBox="0 0 200 180" role="img" aria-label="قلب مخيط فيه اثنين يرقصوا">
+<path id="h" d="M100 168C40 125 12 95 12 58C12 30 33 12 57 12C76 12 92 23 100 40C108 23 124 12 143 12C167 12 188 30 188 58C188 95 160 125 100 168Z" fill="#8c2736" stroke="#d99a9f" stroke-width="12" stroke-dasharray="1 11" stroke-linecap="round"/>
+<path d="M100 168C40 125 12 95 12 58C12 30 33 12 57 12C76 12 92 23 100 40C108 23 124 12 143 12C167 12 188 30 188 58C188 95 160 125 100 168Z" fill="none" stroke="#f3e3d3" stroke-width="2" stroke-dasharray="4 4" transform="translate(7 6.5) scale(.93)"/>
+<g fill="#1d1a24"><circle cx="122" cy="55" r="9"/><path d="M113 66h19l3 40-3 36h-7l-3-34-3 34h-7l1-40z"/><path d="M115 69L102 38l5-2 14 31z"/></g>
+<g fill="#2f3f55"><circle cx="82" cy="68" r="9" fill="#2a1a16"/><path d="M76 78h13l4 22q20 25 20 42q-35 12-69-2q22-20 26-40z"/><path d="M87 80l15-43 5 2-13 47z" fill="#c99579"/></g>
+<text x="100" y="118" text-anchor="middle" fill="#fff" font-size="15" direction="rtl">١ يناير ٢٠٢٧</text>
+</svg>
+<div class="card"><h1>أريدُ كل أعوامي برفقتك</h1><p>بريد حب مُرسل لـ آية</p></div>
+<form id="f"><input id="pw" type="password" placeholder="كلمة السر" aria-label="كلمة السر" autocomplete="off"> <button>افتحي</button></form>
+<p id="err" class="card" hidden>كلمة السر مش صح، جربي مرة تانية 🤍</p>
+</section>
+
+<section id="s2" hidden>
+<button id="env" aria-label="افتحي الرسالة"><svg viewBox="0 0 320 200"><defs><linearGradient id="eb" x2="0" y2="1"><stop offset="0" stop-color="#76202c"/><stop offset="1" stop-color="#571119"/></linearGradient><linearGradient id="au" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".5" stop-color="#b8862f"/><stop offset="1" stop-color="#7d5515"/></linearGradient></defs><rect x="4" y="4" width="312" height="188" rx="3" fill="url(#eb)"/><path d="M6 190L118 94M314 190L202 94" stroke="#8d3440" stroke-width="1.5" fill="none"/><path d="M5 5H315L175 119Q160 131 145 119Z" fill="#742330" stroke="#3d0a11" stroke-width="2" style="filter:drop-shadow(0 4px 3px #0008)"/><g style="filter:drop-shadow(0 4px 4px #0009)"><path d="M160 158C150 150 127 135 128 115C128 97 148 92 160 105C172 92 193 97 192 114C194 134 173 147 160 158Z" fill="url(#au)" stroke="url(#au)" stroke-width="8" stroke-linejoin="round"/><path d="M160 147C150 139 139 130 139 118C139 107 153 105 160 115C167 105 181 107 181 118C181 130 170 139 160 147Z" fill="url(#au)" stroke="#f8e3a0" stroke-width="2.5"/></g></svg></button>
+<p class="card">انقري على الرسالة</p>
+</section>
+
+<section id="s3" hidden><video id="vid" src="vv.mp4" autoplay loop muted playsinline preload="auto"></video><div class="frame"><span>❦</span><div id="paper"></div><span>❦</span></div>
+<div id="deck"><div id="disc"><b>2027</b></div><div id="arm"></div><button id="play" type="button" aria-label="تشغيل أو إيقاف">❚❚</button><p>هالأغنية لك ♡</p></div></section>
+
+<script>
+const $=id=>document.getElementById(id);
+$("bg").innerHTML=Array(30).fill("<div>"+"I love you &nbsp; ".repeat(12)+"</div>").join("");
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const SALT="YvlUAg4LBKf+9VrlreI25A==",IV="/wiC1zh9NbqPgsYt",DATA="sf6DOq96mGPZvpShRwnuOD2CajTfiVaF5Ahchi6Zcf8w9Mk13yu2k9c06CLFACgooFRB0DErhQlNvmvMcgByU882kOdAU+BYuIVvc0QcM8jLLcsKem28IsNo9zffXJ9WfMd7uXyv01flsmtaI8ca8qnV5xLRue21Q88t2OJoL0JiAUWAKGkDpC2pu6pv79HRcAeE5bhqfgULLSB1PfYhuDEbrptYwJi+pocFbtzqntrfSBfIG49teAq0iyx2gzG2ntJxGZceBPcgtnvGG6QpUa5PCgemvyo9UWL7u9hWeQSYDyflNoZnRCv8+F2RsFKJ+7oaJEPliDULTb1khVcP+ItCxi5XCWNmsYRbR0mIFIGYL6KHp86ZvwSaosaIi8lTn28BJapIqp7IHeAqrL8zQ8vZu+L85jEGhrNeLMKC/HKQ1U04GmFrFDnYeT4HwgyWSyY2tJs2wUvMF6fjrRIKoAGixHET5OBqVXWhF0r0nA869a7LJS5pMbDueGZY7E0TT35KORXugz5qTJbm+7LSvzgt0xPZF1dNTJ8fnwmV27/pAQllCcbqkcZ185CM5MmbsoDq5pw4PlJfwMYuqzJFZuk+Nb19MVo9y0wuJIlSOjyQC+cXL35UHXsz8gPYGibknS8ieSZc9prOlQJUMhoqxch3mag4vT9YUzXzl2ZjX3SLiBrAqebxvL3LzRkx4WiS2sumYdhzgWWfG7MovRgPv1u/pSFA8ewxrY9c+DPcpQGKE7uvO5ZmUmRduCKlcMIrateB9oe5+uhBgXNPfRN5kkOJmx3AAb1yVfRXoncn7Yw1E8fAa/qauBSE5KuVcNablemtEWC2G249Oxmae/9K4qIy8H7OddI1aOhyTigboQtDGTn7EXjc+kv691NLB8jbWYOwiDMbL7pVvvOB9v9knL3a3DeX0E7GfwHN73T1SPMphMgkepvPgXuUZoi8LbAh4P1fL25CLg3VVaAaSY4hcAquEKPj4emXUVXQQou2TpyPwDJo62DCqIgzlZutd1JoJNHwPceZrTTfay6sYuYyWTU5SQQG1N80OwerRyu7b49Kr+9qV1rShqWVNX5G23qgpjrAqMXToB7MTjizGqGoGFEip4Uib4tPSfwPJ59CHpdxlEfuxjPNzBGwLIlZKun7oIEhGHKQH9NwlC9OchVNg5mZHjrBtyEN4JMFMDIDexBqLf6sFKbAVjVQ";
+const song=$("song");let letter="";
+const rose='<svg viewBox="0 0 60 130"><path d="M30 44C34 70 24 95 30 128" fill="none" stroke="#2f6b2f" stroke-width="3.5" stroke-linecap="round"/><g fill="url(#lf)"><path d="M29 82C14 66 4 72 3 78C10 90 22 90 29 82Z"/><path d="M28 102C42 86 55 90 57 96C50 108 36 110 28 102Z"/><path d="M30 50L17 56L27 43L30 52L33 43L43 56Z"/></g><path d="M30 46C8 44 4 24 10 14C18 18 24 22 30 30Z" fill="url(#p1)" stroke="#4a0012" stroke-width=".6"/><path d="M30 46C52 44 56 24 50 14C42 18 36 22 30 30Z" fill="url(#p1)" stroke="#4a0012" stroke-width=".6"/><path d="M15 18C18 2 42 2 45 18C44 32 38 40 30 42C22 40 16 32 15 18Z" fill="url(#p2)" stroke="#4a0012" stroke-width=".6"/><path d="M19 14C24 6 36 6 41 14C38 24 22 24 19 14Z" fill="url(#p1)" stroke="#4a0012" stroke-width=".6"/><path d="M14 24C20 26 30 30 34 44C22 46 14 38 14 24Z" fill="url(#p2)" stroke="#4a0012" stroke-width=".6"/><path d="M46 24C40 26 28 32 24 44C38 47 46 38 46 24Z" fill="url(#p1)" stroke="#4a0012" stroke-width=".6"/><path d="M24 14c4-5 13-3 12 3c-1 5-10 5-9 0c1-3 5-3 5-1" fill="none" stroke="#e0788c" stroke-width="1.2"/></svg>';
+function rain(){
+  for(let i=0;i<30;i++){
+    const d=document.createElement("div");d.className="drop";d.setAttribute("aria-hidden","true");
+    d.innerHTML=i%3==0?"A":i%5==1?"love you":rose;
+    d.style[i%2?"left":"right"]=Math.random()*5+"%";
+    d.style.fontSize=1+Math.random()*.6+"rem";
+    d.style.animationDuration=6+Math.random()*7+"s";
+    d.style.animationDelay=Math.random()*7+"s";
+    document.body.appendChild(d);
+  }
+}
+$("f").onsubmit=async e=>{
+  e.preventDefault();
+  song.play().catch(()=>{});
+  try{
+    const base=await crypto.subtle.importKey("raw",new TextEncoder().encode($("pw").value.trim()),"PBKDF2",false,["deriveKey"]);
+    const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:bytes(SALT),iterations:200000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+    letter=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(IV)},key,bytes(DATA)));
+    rain();$("s1").hidden=true;document.body.classList.add("night");$("s2").hidden=false;$("mute").hidden=false;
+  }catch{song.pause();$("err").hidden=false;}
+};
+$("env").onclick=()=>{type();$("s2").hidden=true;$("s3").hidden=false;spin();document.body.classList.remove("night");scrollTo(0,0);$("vid").muted=true;$("vid").play().catch(()=>{});};
+function type(){
+  const chars=Array.from(letter);let i=0;
+  (function next(){$("paper").textContent=chars.slice(0,++i).join("");if(i<chars.length)setTimeout(next,35);})();
+}
+(function tick(){
+  const s=Math.floor((new Date(2027,0,1)-Date.now())/1000);
+  if(s<=0){$("count").textContent="كل عام وإنتي حبي يا آية ❤️ 2027";return;}
+  $("count").textContent="باقي على 2027 معاك: "+(s/3600|0)+" ساعة و "+((s/60|0)%60)+" دقيقة و "+(s%60)+" ثانية";
+  setTimeout(tick,1000);
+})();
+function spin(){const on=!song.paused;$("deck").classList.toggle("on",on);$("play").textContent=on?"❚❚":"▶";$("mute").textContent=on?"🔊":"🔇";}
+song.onplay=song.onpause=spin;
+$("play").onclick=()=>{song.paused?song.play().catch(()=>{}):song.pause();};
+$("mute").onclick=()=>{if(song.paused){song.play()}else{song.pause()}};
+</script>
+</body>
+</html>
